@@ -45,7 +45,7 @@ for (const item of blocks) {
       <div class="cover-content container">
         <a class="story-back kicker" href={href('explore/')}><span aria-hidden="true">&#8592;</span> {t('Go back')}</a>
         <p class="cover-category kicker">{articleMetadata(article, locale)}</p>
-        <h1>{d.title}</h1><p class="cover-deck">{d.description}</p>
+        <h1>{d.title}</h1><p class:list={['cover-deck', { 'cover-deck-italic': d.translationKey === 'football-intelligence-authored-v1' }]}>{d.description}</p>
         <p class="cover-byline">{byline}</p>
       </div>
       {d.heroImage && <img class:list={['cover-photo', { 'cover-photo-four-three': d.coverAspect === 'four-three', 'cover-photo-three-two': d.coverAspect === 'three-two' }]} src={assetPath(d.heroImage)} alt={d.heroAlt ?? ''} width="1536" height={d.coverAspect === 'four-three' ? 1152 : 1024} fetchpriority="high" />}

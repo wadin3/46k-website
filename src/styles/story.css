@@ -20,6 +20,7 @@
 .story-cover h1 { font: 400 58px/1.08 Georgia, serif; letter-spacing: 0; margin: 0 0 24px; text-wrap: balance; }
 .cover-deck { font: 400 23px/1.55 Georgia, serif; max-width: 830px; margin: 0 0 28px; }
 .cover-byline { margin: 0; border-top: 1px solid #383D3E33; padding-top: 16px; font-size: 11px; line-height: 1.6; }
+.cover-deck-italic { font-style: italic; }
 .cover-photo { width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: center 40%; }
 .cover-photo.cover-photo-four-three { aspect-ratio: 4/3; }
 .cover-photo.cover-photo-three-two { aspect-ratio: 3/2; }
