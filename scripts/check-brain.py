@@ -1,6 +1,7 @@
 """Verify the supplied article survives formatting and the retired examples vanish."""
 import argparse
 import json
+import re
 from pathlib import Path
 from html.parser import HTMLParser
 
@@ -37,10 +38,13 @@ for locale,prefix in [('sv',''),('en','en/')]:
     visible=normalize(''.join(page.parts))
     fixture=json.loads(Path('docs/editorial/football-brain-'+('source' if locale=='sv' else 'translation')+'.json').read_text(encoding='utf-8'))
     for index,text in enumerate(fixture['paragraphs']):
-        if index in [3,8,52,59]: text=text[2:].strip()
+        if index in [4,10,52,57]: text=re.sub(r'^\d+\.?\s+', '', text)
         assert normalize(text) in visible, f'{locale}: paragraph {index} missing or rewritten'
     assert page.sketches==8
-    assert len([x for x in page.ids if x.startswith('reference-')])==23
-    sources = [link for link in page.links if link.get('href', '').startswith(('https://doi.org/', 'https://pubmed.ncbi.nlm.nih.gov/'))]
-    assert len(sources) == 23 and all(link.get('target') == '_blank' for link in sources)
-print('Football Brain: source fidelity, 8 visual abilities, 23 original source links, draft visibility and retired article removal pass.')
+    reference_ids = {x for x in page.ids if x.startswith('reference-')}
+    assert reference_ids == {f'reference-{i}' for i in range(1, 36)}
+    notes = [link['href'] for link in page.links if link.get('href', '').startswith('#reference-')]
+    assert notes and all(href[1:] in reference_ids for href in notes)
+    sources = [link for link in page.links if link.get('href', '').startswith(('https://doi.org/', 'https://pubmed.ncbi.nlm.nih.gov/', 'https://www.researchgate.net/', 'https://www.pearsonclinical.com.au/'))]
+    assert len(sources) == 35 and all(link.get('target') == '_blank' for link in sources)
+print('Football Brain: source fidelity, 8 visual abilities, 35 original source links, draft visibility and retired article removal pass.')

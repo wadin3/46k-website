@@ -1,3 +1,4 @@
+.article-brain .brain-introduction .reading-copy { columns: 1; font-style: italic; }
 .article-brain .cover-deck { font-style: italic; font-size: clamp(24px,2.3vw,32px); color: #836b3c; }
 .article-brain .story-cover h1 { font-size: clamp(40px,6.2vw,88px); letter-spacing: -.045em; }
 .article-brain .story-introduction { font-size: 21px; }
