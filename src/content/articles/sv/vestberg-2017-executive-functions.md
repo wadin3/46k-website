@@ -7,7 +7,7 @@ category: UNDERSTAND
 type: research
 authorship: research-summary
 editorialNote: >-
-  Populärvetenskaplig bearbetning av ovanstående originalstudie, framtagen för 46K kunskapsbank. Texten är förkortad och språkligt omarbetad, inte en översättning av originalartikeln. Bearbetningen är gjord med AI, och kontrollerad av leg. psykolog.
+  Populärvetenskaplig bearbetning av ovanstående originalstudie, framtagen för 46K kunskapsbank. Texten är förkortad och språkligt omarbetad, inte en översättning av originalartikeln. Bearbetningen är gjord med AI, och granskad av leg. psykolog.
 date: '2026-11-10'
 readingTime: 5
 featured: true
